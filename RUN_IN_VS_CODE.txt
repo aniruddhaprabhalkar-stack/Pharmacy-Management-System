@@ -1,0 +1,52 @@
+PHARMACY MANAGEMENT SYSTEM - RUN IN VS CODE (WINDOWS / PYTHON 3.11)
+
+1. Extract this ZIP file.
+2. Open the extracted Pharmacy_Management_System folder in VS Code
+   (File > Open Folder). The folder you open must contain manage.py.
+3. Open Terminal > New Terminal.
+4. Create a virtual environment:
+      py -3.11 -m venv .venv
+5. Activate it in PowerShell:
+      .\.venv\Scripts\Activate.ps1
+   If PowerShell blocks activation, run this once in the current terminal:
+      Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   Then activate again. Alternatively use Command Prompt:
+      .venv\Scripts\activate.bat
+6. Install packages:
+      python -m pip install --upgrade pip
+      python -m pip install -r requirements.txt
+7. Check the project:
+      python manage.py check
+8. Apply database migrations:
+      python manage.py migrate
+9. Start the development server:
+      python manage.py runserver
+10. Open this address in Chrome:
+      http://127.0.0.1:8000/
+
+If the project asks for an administrator account and you do not have valid
+login details, create one with:
+      python manage.py createsuperuser
+
+
+INITIAL MEDICINE CATALOGUE
+- The project now includes 50 medicine/catalogue entries through a Django data migration.
+- The migration also creates an initial stock batch (100 units) for each active medicine.
+- Admin users can manage the catalogue from Admin > Medicines and stock from Admin > Inventory.
+- Customers can browse stocked, non-expired items from the User Medicine Store.
+- Existing database records are preserved. The seed migration is safe to run more than once.
+- Prices and stock quantities are sample values for project demonstration, not live pharmacy prices.
+- Product listing is not medical advice. Check actual packaging, expiry, prescription status,
+  and pharmacist guidance before any real-world use or sale.
+
+EXPIRED MEDICINE INDICATOR
+On Admin > Inventory, any batch whose expiry date is earlier than today's
+date is highlighted with a soft red pulsing row and a continuously blinking
+red indicator with the label EXPIRED. The indicator updates whenever the
+page is loaded/refreshed. A batch expiring today is not marked expired.
+
+IMPORTANT
+- Keep the db.sqlite3 file in the project folder; it contains the supplied
+  database records.
+- Do not delete migrations or db.sqlite3.
+- Use this development server only for local testing, not public production.
